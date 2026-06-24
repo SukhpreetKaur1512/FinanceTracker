@@ -11,11 +11,15 @@ class FakeExpenseRepository : ExpenseRepository {
         Expense("4", "Internet", 999.0)
     )
 
-    override fun getExpenses(): List<Expense> {
+    override suspend fun getExpenses(): List<Expense> {
         return expenses
     }
 
-    override fun getTotalAmount(): Double {
+    override suspend fun addExpense(expense: Expense) {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun getTotalAmount(): Double {
         return expenses.sumOf { it.amount }
     }
 }

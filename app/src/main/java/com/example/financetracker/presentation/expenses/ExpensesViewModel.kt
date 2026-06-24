@@ -1,10 +1,12 @@
 package com.example.financetracker.presentation.expenses
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.financetracker.domain.ExpenseRepository
 import com.example.financetracker.domain.FakeExpenseRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
 class ExpensesViewModel(
     private val repository: ExpenseRepository = FakeExpenseRepository()
@@ -17,8 +19,11 @@ class ExpensesViewModel(
     }
 
     private fun loadExpenses() {
-        _uiState.value = ExpensesUiState(
-            expenses = repository.getExpenses()
-        )
+        viewModelScope.launch {
+            _uiState.value = ExpensesUiState(
+                expenses = repository.getExpenses()
+            )
+        }
+
     }
 }

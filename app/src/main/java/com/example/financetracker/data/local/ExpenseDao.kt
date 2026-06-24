@@ -12,4 +12,7 @@ interface ExpenseDao {
 
     @Insert
     suspend fun insertExpense(expense: ExpenseEntity)
+
+    @Query("SELECT COUNT(*) FROM expenses")
+    suspend fun getCount(): Int
 }
